@@ -48,11 +48,15 @@ const f = (s: number) => Math.round(s * FPS);
 // ——— jenis: klip (Flow 16:9) ———
 const Klip: React.FC<{s: Extract<LongShot, {jenis: 'klip'}>}> = ({s}) => {
   if (!s.src) return <Placeholder id={s.id} ket={s.ket} />;
+  const shotDur = Math.max(0.5, s.sampai - s.dari);
+  const clipAvail = Math.max(0.5, (s.durasiKlip ?? 8) - (s.mulai ?? 0));
+  const rate = s.durasiKlip && shotDur > clipAvail ? Math.max(0.65, clipAvail / shotDur) : 1;
   return (
     <Video
       src={staticFile(s.src)}
       muted
-      playbackRate={1}
+      loop
+      playbackRate={rate}
       trimBefore={s.mulai ? Math.round(s.mulai * FPS) : undefined}
       style={{width: '100%', height: '100%', objectFit: 'cover', transform: s.zoom ? `scale(${s.zoom})` : undefined}}
     />

@@ -8,8 +8,10 @@ export type TypedPart = {text: string; at: number; dur: number; accent?: string;
 // at & dur dalam frame relatif terhadap awal kartu.
 export const TypedCard: React.FC<{parts: TypedPart[]}> = ({parts}) => {
   const frame = useCurrentFrame();
-  const {width} = useVideoConfig();
-  const size = width * 0.098;
+  const {width, height} = useVideoConfig();
+  const isLandscape = width > height;
+  const totalChars = parts.reduce((acc, p) => acc + p.text.length, 0);
+  const size = isLandscape ? height * (totalChars > 95 ? 0.068 : 0.082) : width * 0.098;
 
   const renderPart = (p: TypedPart, visible: string) => {
     if (!p.accent) return visible;

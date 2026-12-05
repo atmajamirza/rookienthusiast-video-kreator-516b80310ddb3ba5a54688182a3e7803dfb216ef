@@ -8,6 +8,8 @@
     "ui": "node tools/studio-ui/server.mjs",
     "render:konstantinopel": "remotion render LongPenaklukanKonstantinopel out/penaklukan-konstantinopel.mp4",
     "render:konstantinopel-draf": "remotion render LongPenaklukanKonstantinopel out/penaklukan-konstantinopel-draf.mp4 --scale=0.5",
+    "render:bob-sadino": "remotion render LongBobSadino out/bob-sadino.mp4",
+    "render:bob-sadino-draf": "remotion render LongBobSadino out/bob-sadino-draf.mp4 --scale=0.5",
     "render:kapal": "remotion render ShortKapalDiAtasBukit out/kapal-di-atas-bukit.mp4",
     "render:rantai-gemini": "remotion render ShortRantaiGemini out/rantai-tanduk-emas-gemini-final.mp4",
     "render:meriam": "remotion render ShortMeriamOrban out/meriam-orban-final.mp4",

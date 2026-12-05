@@ -1,0 +1,886 @@
+{
+ "audio": "audio/bob-sadino.mp3",
+ "duration": 315.94,
+ "sentences": [
+  {
+   "id": 1,
+   "text": "Bayangkan seorang pengusaha besar yang keluar masuk gedung penting, bertemu para pejabat dan konglomerat, tetapi hampir selalu datang dengan kemeja lengan pendek dan celana pendek berbahan jeans.",
+   "start": 0.0,
+   "end": 8.16,
+   "segments": [
+    [
+     0.0,
+     2.5
+    ],
+    [
+     2.82,
+     4.24
+    ],
+    [
+     4.64,
+     8.16
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Bagi banyak orang Indonesia, sosok itu hanya satu.",
+   "start": 9.42,
+   "end": 11.92,
+   "segments": [
+    [
+     9.42,
+     10.59
+    ],
+    [
+     10.94,
+     11.92
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Bambang Mustari Sadino, yang lebih akrab disapa Bob Sadino, atau Om Bob.",
+   "start": 13.22,
+   "end": 17.22,
+   "segments": [
+    [
+     13.22,
+     14.32
+    ],
+    [
+     14.67,
+     16.17
+    ],
+    [
+     16.5,
+     17.22
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Gaya berpakaiannya yang santai sering membuat orang mengira hidupnya selalu berjalan mulus sejak awal.",
+   "start": 18.55,
+   "end": 22.64,
+   "segments": [
+    [
+     18.55,
+     22.64
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Padahal, sebelum membangun kerajaan bisnis pangan di Jakarta, ia pernah merasakan titik paling gelap dalam hidupnya.",
+   "start": 23.93,
+   "end": 29.2,
+   "segments": [
+    [
+     23.93,
+     24.4
+    ],
+    [
+     24.74,
+     26.77
+    ],
+    [
+     27.18,
+     29.2
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Dari pemilik mobil mewah di Eropa, ia jatuh menjadi kuli bangunan dengan upah seratus rupiah per hari.",
+   "start": 30.5,
+   "end": 35.35,
+   "segments": [
+    [
+     30.5,
+     32.03
+    ],
+    [
+     32.48,
+     35.35
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Bob Sadino lahir di Tanjung Karang, yang kini dikenal sebagai Bandar Lampung, pada tanggal sembilan Maret seribu sembilan ratus tiga puluh tiga.",
+   "start": 38.26,
+   "end": 44.48,
+   "segments": [
+    [
+     38.26,
+     39.85
+    ],
+    [
+     40.19,
+     41.79
+    ],
+    [
+     42.13,
+     44.48
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Ia adalah anak bungsu dari lima bersaudara dalam keluarga yang hidup berkecukupan.",
+   "start": 45.78,
+   "end": 49.26,
+   "segments": [
+    [
+     45.78,
+     49.26
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Namun hidupnya berubah ketika kedua orang tuanya wafat saat ia baru berusia sembilan belas tahun.",
+   "start": 50.57,
+   "end": 54.36,
+   "segments": [
+    [
+     50.57,
+     54.36
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Karena kakak-kakaknya telah mapan, seluruh harta warisan keluarga diserahkan kepada Bob.",
+   "start": 55.66,
+   "end": 59.59,
+   "segments": [
+    [
+     55.66,
+     57.02
+    ],
+    [
+     57.38,
+     59.59
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Alih-alih langsung membangun usaha di tanah air, anak muda ini memilih melihat dunia.",
+   "start": 60.92,
+   "end": 64.67,
+   "segments": [
+    [
+     60.92,
+     62.83
+    ],
+    [
+     63.19,
+     64.67
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Ia berkeliling ke berbagai negara, lalu menetap di Belanda selama sekitar sembilan tahun.",
+   "start": 65.96,
+   "end": 71.8,
+   "segments": [
+    [
+     65.96,
+     67.3
+    ],
+    [
+     67.7,
+     69.96
+    ],
+    [
+     71.24,
+     71.8
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Di Eropa, ia bekerja di perusahaan pelayaran Djakarta Lloyd, baik di Amsterdam maupun di Hamburg, Jerman.",
+   "start": 72.18,
+   "end": 76.6,
+   "segments": [
+    [
+     72.18,
+     74.06
+    ],
+    [
+     74.44,
+     75.86
+    ],
+    [
+     76.08,
+     76.6
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "text": "Di negeri kincir angin itu pula ia bertemu dengan cinta hidupnya, Soelami Soejoed, yang kelak menjadi istrinya.",
+   "start": 77.89,
+   "end": 83.08,
+   "segments": [
+    [
+     77.89,
+     80.46
+    ],
+    [
+     80.81,
+     81.6
+    ],
+    [
+     81.92,
+     83.08
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "text": "Pada tahun seribu sembilan ratus enam puluh tujuh, Bob memutuskan pulang ke Indonesia bersama keluarganya.",
+   "start": 84.38,
+   "end": 88.89,
+   "segments": [
+    [
+     84.38,
+     86.16
+    ],
+    [
+     86.58,
+     88.89
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "text": "Ia membawa dua mobil Mercedes buatan era enam puluhan, simbol kehidupan mapan yang telah ia nikmati di luar negeri.",
+   "start": 90.19,
+   "end": 95.14,
+   "segments": [
+    [
+     90.19,
+     92.45
+    ],
+    [
+     92.82,
+     95.14
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "text": "Setibanya di Jakarta, Bob menjual salah satu mobilnya untuk membeli sebidang tanah di kawasan Kemang, Jakarta Selatan.",
+   "start": 97.96,
+   "end": 103.52,
+   "segments": [
+    [
+     97.96,
+     98.97
+    ],
+    [
+     99.36,
+     102.33
+    ],
+    [
+     102.63,
+     103.52
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "text": "Saat itu, Kemang masih berupa kawasan tenang di pinggiran kota.",
+   "start": 104.83,
+   "end": 107.79,
+   "segments": [
+    [
+     104.83,
+     105.39
+    ],
+    [
+     105.77,
+     107.79
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "text": "Ia sempat bekerja kembali sebagai pegawai kantoran, tetapi jiwanya tidak betah terus menerima perintah.",
+   "start": 109.07,
+   "end": 113.45,
+   "segments": [
+    [
+     109.07,
+     111.1
+    ],
+    [
+     111.46,
+     113.45
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "text": "Ia pun keluar dan memilih berdiri di atas kakinya sendiri.",
+   "start": 114.77,
+   "end": 117.19,
+   "segments": [
+    [
+     114.77,
+     117.19
+    ]
+   ]
+  },
+  {
+   "id": 21,
+   "text": "Usaha pertamanya sangat sederhana: menyewakan satu-satunya mobil Mercedes yang tersisa, dengan dirinya sendiri sebagai sopir.",
+   "start": 118.48,
+   "end": 124.29,
+   "segments": [
+    [
+     118.48,
+     119.9
+    ],
+    [
+     120.23,
+     122.43
+    ],
+    [
+     122.74,
+     124.29
+    ]
+   ]
+  },
+  {
+   "id": 22,
+   "text": "Namun takdir mengujinya dengan sangat keras.",
+   "start": 125.6,
+   "end": 127.6,
+   "segments": [
+    [
+     125.6,
+     127.6
+    ]
+   ]
+  },
+  {
+   "id": 23,
+   "text": "Mobil itu mengalami kecelakaan parah dan rusak berat.",
+   "start": 128.95,
+   "end": 131.14,
+   "segments": [
+    [
+     128.95,
+     131.14
+    ]
+   ]
+  },
+  {
+   "id": 24,
+   "text": "Bob tidak memiliki cukup uang untuk memperbaikinya.",
+   "start": 132.48,
+   "end": 134.64,
+   "segments": [
+    [
+     132.48,
+     134.64
+    ]
+   ]
+  },
+  {
+   "id": 25,
+   "text": "Dalam sekejap, satu-satunya sumber penghasilannya lenyap.",
+   "start": 135.94,
+   "end": 138.69,
+   "segments": [
+    [
+     135.94,
+     136.56
+    ],
+    [
+     136.99,
+     138.69
+    ]
+   ]
+  },
+  {
+   "id": 26,
+   "text": "Demi memberi makan istri dan keluarganya, pria yang pernah tinggal bertahun-tahun di Eropa itu menanggalkan seluruh gengsi.",
+   "start": 140.04,
+   "end": 145.12,
+   "segments": [
+    [
+     140.04,
+     141.66
+    ],
+    [
+     142.09,
+     145.12
+    ]
+   ]
+  },
+  {
+   "id": 27,
+   "text": "Ia turun menjadi tukang batu dan kuli bangunan dengan upah seratus rupiah sehari.",
+   "start": 146.43,
+   "end": 149.71,
+   "segments": [
+    [
+     146.43,
+     149.71
+    ]
+   ]
+  },
+  {
+   "id": 28,
+   "text": "Tekanan ekonomi dan rasa terpuruk sempat membuatnya mengalami depresi.",
+   "start": 151.06,
+   "end": 154.44,
+   "segments": [
+    [
+     151.06,
+     154.44
+    ]
+   ]
+  },
+  {
+   "id": 29,
+   "text": "Titik balik hidup Bob Sadino datang bukan dari modal besar, melainkan dari kepedulian seorang teman.",
+   "start": 157.41,
+   "end": 161.89,
+   "segments": [
+    [
+     157.41,
+     159.9
+    ],
+    [
+     160.25,
+     161.89
+    ]
+   ]
+  },
+  {
+   "id": 30,
+   "text": "Kenalannya, Sri Mulyono Herlambang, menyarankan Bob memelihara ayam agar pikirannya kembali tenang.",
+   "start": 163.2,
+   "end": 167.99,
+   "segments": [
+    [
+     163.2,
+     163.74
+    ],
+    [
+     164.11,
+     165.12
+    ],
+    [
+     165.45,
+     167.99
+    ]
+   ]
+  },
+  {
+   "id": 31,
+   "text": "Ia bahkan memberinya lima puluh ekor ayam ras untuk dirawat.",
+   "start": 169.29,
+   "end": 171.65,
+   "segments": [
+    [
+     169.29,
+     171.65
+    ]
+   ]
+  },
+  {
+   "id": 32,
+   "text": "Setiap hari di kandang sederhana, Bob mengamati ayam-ayam itu berebut makanan dan bertahan hidup.",
+   "start": 173.04,
+   "end": 177.35,
+   "segments": [
+    [
+     173.04,
+     174.41
+    ],
+    [
+     174.81,
+     177.35
+    ]
+   ]
+  },
+  {
+   "id": 33,
+   "text": "Dari sana muncul kesadaran yang mengubah cara pandangnya: ayam saja berjuang keras untuk hidup, mengapa manusia justru menyerah.",
+   "start": 178.7,
+   "end": 184.98,
+   "segments": [
+    [
+     178.7,
+     181.01
+    ],
+    [
+     181.41,
+     183.09
+    ],
+    [
+     183.44,
+     184.98
+    ]
+   ]
+  },
+  {
+   "id": 34,
+   "text": "Ia mulai melihat peluang yang luput dari perhatian banyak orang saat itu.",
+   "start": 186.38,
+   "end": 189.16,
+   "segments": [
+    [
+     186.38,
+     189.16
+    ]
+   ]
+  },
+  {
+   "id": 35,
+   "text": "Pada akhir dekade enam puluhan, masyarakat Indonesia lebih mengenal telur ayam kampung, sementara telur ayam negeri masih terasa asing.",
+   "start": 190.46,
+   "end": 196.28,
+   "segments": [
+    [
+     190.46,
+     191.7
+    ],
+    [
+     192.04,
+     194.13
+    ],
+    [
+     194.44,
+     196.28
+    ]
+   ]
+  },
+  {
+   "id": 36,
+   "text": "Namun para warga asing yang tinggal di sekitar Kemang justru terbiasa mengonsumsinya.",
+   "start": 197.58,
+   "end": 200.97,
+   "segments": [
+    [
+     197.58,
+     200.97
+    ]
+   ]
+  },
+  {
+   "id": 37,
+   "text": "Berbekal kemampuan bahasa Inggris dari masa tinggalnya di Eropa, Bob menawarkan telur-telur itu dari pintu ke pintu.",
+   "start": 202.24,
+   "end": 207.14,
+   "segments": [
+    [
+     202.24,
+     204.67
+    ],
+    [
+     205.06,
+     207.14
+    ]
+   ]
+  },
+  {
+   "id": 38,
+   "text": "Ia berjalan sendiri, menyapa setiap pembeli dengan hangat, bahkan menerima keluhan dan saran mereka dengan lapang dada.",
+   "start": 208.43,
+   "end": 213.77,
+   "segments": [
+    [
+     208.43,
+     209.36
+    ],
+    [
+     209.71,
+     211.0
+    ],
+    [
+     211.37,
+     213.77
+    ]
+   ]
+  },
+  {
+   "id": 39,
+   "text": "Dari hanya beberapa kilogram per hari, pelanggan setianya bertambah pesat dari mulut ke mulut.",
+   "start": 215.0,
+   "end": 218.52,
+   "segments": [
+    [
+     215.0,
+     216.35
+    ],
+    [
+     216.7,
+     218.52
+    ]
+   ]
+  },
+  {
+   "id": 40,
+   "text": "Kepercayaan para pelanggan membuka pintu yang jauh lebih luas.",
+   "start": 221.37,
+   "end": 224.0,
+   "segments": [
+    [
+     221.37,
+     224.0
+    ]
+   ]
+  },
+  {
+   "id": 41,
+   "text": "Bob tidak berhenti hanya menjual telur.",
+   "start": 225.31,
+   "end": 226.96,
+   "segments": [
+    [
+     225.31,
+     226.96
+    ]
+   ]
+  },
+  {
+   "id": 42,
+   "text": "Ia mulai menyediakan daging ayam segar, lalu melangkah lebih jauh ke dunia pertanian modern.",
+   "start": 228.26,
+   "end": 232.31,
+   "segments": [
+    [
+     228.26,
+     229.84
+    ],
+    [
+     230.22,
+     232.31
+    ]
+   ]
+  },
+  {
+   "id": 43,
+   "text": "Melalui Kem Farm, ia menjadi salah satu pelopor budidaya sayuran dengan sistem hidroponik di Indonesia, menghasilkan sayuran bersih berkualitas tinggi tanpa bergantung penuh pada tanah luas.",
+   "start": 233.61,
+   "end": 241.92,
+   "segments": [
+    [
+     233.61,
+     234.51
+    ],
+    [
+     234.83,
+     238.09
+    ],
+    [
+     238.43,
+     241.92
+    ]
+   ]
+  },
+  {
+   "id": 44,
+   "text": "Pada tahun seribu sembilan ratus tujuh puluh, usaha kecil di Kemang itu resmi bertumbuh menjadi pasar swalayan ikonik bernama Kem Chicks.",
+   "start": 243.19,
+   "end": 250.66,
+   "segments": [
+    [
+     243.19,
+     244.76
+    ],
+    [
+     245.15,
+     248.9
+    ],
+    [
+     250.16,
+     250.66
+    ]
+   ]
+  },
+  {
+   "id": 45,
+   "text": "Di sana, berbagai bahan pangan segar dan produk berkualitas tersedia bagi ekspatriat maupun masyarakat Jakarta.",
+   "start": 251.04,
+   "end": 255.31,
+   "segments": [
+    [
+     251.04,
+     255.31
+    ]
+   ]
+  },
+  {
+   "id": 46,
+   "text": "Lima tahun kemudian, pada tahun seribu sembilan ratus tujuh puluh lima, ia mendirikan Kemfood, yang menjadi pelopor industri pengolahan daging modern seperti sosis dan daging asap di tanah air.",
+   "start": 256.59,
+   "end": 264.96,
+   "segments": [
+    [
+     256.59,
+     257.41
+    ],
+    [
+     257.72,
+     259.47
+    ],
+    [
+     259.84,
+     260.72
+    ],
+    [
+     261.05,
+     264.96
+    ]
+   ]
+  },
+  {
+   "id": 47,
+   "text": "Dari lima puluh ekor ayam, lahirlah grup usaha pangan yang namanya dikenang puluhan tahun.",
+   "start": 266.24,
+   "end": 270.28,
+   "segments": [
+    [
+     266.24,
+     267.38
+    ],
+    [
+     267.75,
+     270.28
+    ]
+   ]
+  },
+  {
+   "id": 48,
+   "text": "Hingga hari tuanya, Bob Sadino tetap tampil apa adanya dengan kemeja dan celana pendek.",
+   "start": 273.14,
+   "end": 277.12,
+   "segments": [
+    [
+     273.14,
+     273.92
+    ],
+    [
+     274.28,
+     277.12
+    ]
+   ]
+  },
+  {
+   "id": 49,
+   "text": "Bagi Bob, terlalu banyak teori dan ketakutan sering membuat seseorang tidak pernah memulai apa pun.",
+   "start": 278.46,
+   "end": 282.74,
+   "segments": [
+    [
+     278.46,
+     278.92
+    ],
+    [
+     279.35,
+     282.74
+    ]
+   ]
+  },
+  {
+   "id": 50,
+   "text": "Ia selalu mendorong anak muda untuk berani bertindak lebih dulu, belajar langsung dari lapangan, dan menjadikan kegagalan sebagai guru terbaik.",
+   "start": 284.02,
+   "end": 290.16,
+   "segments": [
+    [
+     284.02,
+     286.35
+    ],
+    [
+     286.71,
+     287.93
+    ],
+    [
+     288.27,
+     290.16
+    ]
+   ]
+  },
+  {
+   "id": 51,
+   "text": "Setelah istri tercintanya berpulang pada Juli dua ribu empat belas, kesehatan Om Bob perlahan menurun.",
+   "start": 291.53,
+   "end": 296.65,
+   "segments": [
+    [
+     291.53,
+     294.52
+    ],
+    [
+     294.9,
+     296.65
+    ]
+   ]
+  },
+  {
+   "id": 52,
+   "text": "Pada sembilan belas Januari dua ribu lima belas, ia wafat di Jakarta dalam usia delapan puluh satu tahun.",
+   "start": 298.08,
+   "end": 302.54,
+   "segments": [
+    [
+     298.08,
+     299.82
+    ],
+    [
+     300.17,
+     302.54
+    ]
+   ]
+  },
+  {
+   "id": 53,
+   "text": "Bob Sadino memang telah tiada.",
+   "start": 303.87,
+   "end": 305.3,
+   "segments": [
+    [
+     303.87,
+     305.3
+    ]
+   ]
+  },
+  {
+   "id": 54,
+   "text": "Namun kisahnya membuktikan satu hal sederhana: ketika seseorang berani menanggalkan gengsi dan mulai melangkah, bahkan dari titik nol sekalipun, jalan menuju puncak selalu bisa dibuka.",
+   "start": 306.6,
+   "end": 315.18,
+   "segments": [
+    [
+     306.6,
+     308.61
+    ],
+    [
+     308.97,
+     311.34
+    ],
+    [
+     311.73,
+     313.09
+    ],
+    [
+     313.42,
+     315.18
+    ]
+   ]
+  }
+ ]
+}

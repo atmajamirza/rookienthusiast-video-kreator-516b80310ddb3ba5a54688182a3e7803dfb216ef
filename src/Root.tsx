@@ -13,6 +13,7 @@ import {RANTAI} from './videos/rantai-tanduk-emas/config';
 import {RANTAI_GEMINI} from './videos/rantai-gemini/config';
 import {MERIAM_ORBAN} from './videos/meriam-orban/config';
 import {PENAKLUKAN_KONSTANTINOPEL} from './videos/penaklukan-konstantinopel/config';
+import {BOB_SADINO} from './videos/bob-sadino/config';
 
 loadFonts();
 
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ShortRantaiGemini" component={ShortDariShotList} durationInFrames={durasiFrame(RANTAI_GEMINI)} fps={FPS} width={1080} height={1920} defaultProps={{cfg: RANTAI_GEMINI}} />
     <Composition id="ShortMeriamOrban" component={ShortDariShotList} durationInFrames={durasiFrame(MERIAM_ORBAN)} fps={FPS} width={1080} height={1920} defaultProps={{cfg: MERIAM_ORBAN}} />
     <Composition id="LongPenaklukanKonstantinopel" component={LongDariShotList} durationInFrames={durasiFrameLong(PENAKLUKAN_KONSTANTINOPEL)} fps={FPS} width={1920} height={1080} defaultProps={{cfg: PENAKLUKAN_KONSTANTINOPEL}} />
+    <Composition id="LongBobSadino" component={LongDariShotList} durationInFrames={durasiFrameLong(BOB_SADINO)} fps={FPS} width={1920} height={1080} defaultProps={{cfg: BOB_SADINO}} />
     <Composition id="UjiFlow" component={UjiFlow} durationInFrames={UJI_FLOW_DURATION} fps={FPS} width={1080} height={1920} />
     <Composition id="BrandAvatar" component={BrandAvatar} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="BrandBanner" component={BrandBanner} durationInFrames={1} fps={FPS} width={2560} height={1440} />
