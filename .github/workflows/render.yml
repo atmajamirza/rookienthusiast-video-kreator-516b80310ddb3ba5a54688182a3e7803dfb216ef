@@ -1,0 +1,279 @@
+# Render video Remotion di GitHub Actions (mendukung mode Single & Paralel Multi-Runner)
+# Cara pakai: buka tab Actions di GitHub -> "Render video" -> "Run workflow"
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Pilih komposisi video"
+        required: true
+        default: "LongPenaklukanKonstantinopel"
+        type: choice
+        options:
+          - LongPenaklukanKonstantinopel
+          - ShortMeriamOrban
+          - ShortRantaiGemini
+          - ShortRantaiTandukEmas
+          - ShortKapalDiAtasBukit
+          - DemoShort
+          - DemoLong
+          - custom
+      custom_composition:
+        description: "Isi hanya jika memilih 'custom' di atas (ID komposisi di src/Root.tsx)"
+        required: false
+        default: ""
+        type: string
+      out_name:
+        description: "Nama file hasil tanpa .mp4 (mis. penaklukan-konstantinopel)"
+        required: true
+        default: "penaklukan-konstantinopel"
+        type: string
+      quality:
+        description: "Kualitas render"
+        required: true
+        default: "Full HD (1.0)"
+        type: choice
+        options:
+          - Full HD (1.0)
+          - Draf Cepat (0.5)
+      parallel_chunks:
+        description: "Jumlah runner paralel (pilih 4 atau 6 untuk video panjang 10 menit agar jauh lebih cepat)"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "4"
+          - "6"
+      frames:
+        description: "Opsional: rentang frame tes cepat (contoh 0-150). Hanya berlaku jika parallel_chunks = 1"
+        required: false
+        default: ""
+        type: string
+      publish_release:
+        description: "Upload juga ke GitHub Release (disarankan untuk file besar > 300 MB / download mudah dari HP)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  ENTRY: src/index.ts
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      comp: ${{ steps.resolve.outputs.comp }}
+      scale: ${{ steps.resolve.outputs.scale }}
+      chunks_json: ${{ steps.calc.outputs.chunks_json }}
+      is_parallel: ${{ steps.calc.outputs.is_parallel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Resolve input
+        id: resolve
+        run: |
+          if [ "${{ inputs.composition }}" = "custom" ]; then
+            COMP="${{ inputs.custom_composition }}"
+          else
+            COMP="${{ inputs.composition }}"
+          fi
+          if [ -z "$COMP" ]; then
+            echo "Error: ID komposisi kosong." >&2
+            exit 1
+          fi
+          SCALE="1"
+          if [ "${{ inputs.quality }}" = "Draf Cepat (0.5)" ]; then
+            SCALE="0.5"
+          fi
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "scale=$SCALE" >> "$GITHUB_OUTPUT"
+
+      - name: Hitung rentang frame (untuk mode paralel)
+        id: calc
+        run: |
+          N="${{ inputs.parallel_chunks }}"
+          if [ "$N" = "1" ] || [ -n "${{ inputs.frames }}" ]; then
+            echo "is_parallel=false" >> "$GITHUB_OUTPUT"
+            echo "chunks_json=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          npm ci
+          COMP="${{ steps.resolve.outputs.comp }}"
+          TOTAL=$(npx remotion compositions "$ENTRY" --json --browser-executable=/usr/bin/google-chrome --gl=swangle \
+            | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); const c = d.find(x => x.id === process.argv[1]); if (!c) process.exit(1); console.log(c.durationInFrames);" "$COMP")
+          echo "Total frames for $COMP: $TOTAL"
+          CHUNKS=$(node -e "
+            const total = Number(process.argv[1]);
+            const n = Number(process.argv[2]);
+            const step = Math.ceil(total / n);
+            const arr = [];
+            for (let i = 0; i < n; i++) {
+              const start = i * step;
+              const end = Math.min(total - 1, (i + 1) * step - 1);
+              if (start <= end) arr.push({ idx: String(i + 1).padStart(2, '0'), range: start + '-' + end });
+            }
+            console.log(JSON.stringify(arr));
+          " "$TOTAL" "$N")
+          echo "is_parallel=true" >> "$GITHUB_OUTPUT"
+          echo "chunks_json=$CHUNKS" >> "$GITHUB_OUTPUT"
+
+  # ——— MODE 1: SINGLE RUNNER ———
+  render-single:
+    needs: plan
+    if: needs.plan.outputs.is_parallel == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Render video penuh
+        env:
+          COMP: ${{ needs.plan.outputs.comp }}
+          OUT: ${{ inputs.out_name }}
+          SCALE: ${{ needs.plan.outputs.scale }}
+          FRAMES: ${{ inputs.frames }}
+        run: |
+          mkdir -p out
+          EXTRA=""
+          if [ -n "$FRAMES" ]; then EXTRA="$EXTRA --frames=$FRAMES"; fi
+          npx remotion render "$ENTRY" "$COMP" "out/$OUT.mp4" \
+            --browser-executable=/usr/bin/google-chrome \
+            --gl=swangle \
+            --concurrency=2 \
+            --timeout=120000 \
+            --scale="$SCALE" \
+            $EXTRA
+          ls -lh "out/$OUT.mp4"
+
+      - name: Simpan sebagai Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.out_name }}
+          path: out/${{ inputs.out_name }}.mp4
+          retention-days: 14
+
+      - name: Publish ke GitHub Release (opsional)
+        if: ${{ inputs.publish_release }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUT: ${{ inputs.out_name }}
+          COMP: ${{ needs.plan.outputs.comp }}
+        run: |
+          TAG="render-${OUT}-run${{ github.run_number }}"
+          gh release create "$TAG" "out/${OUT}.mp4" \
+            --title "Render: ${COMP} (${OUT})" \
+            --notes "Dirender otomatis oleh GitHub Actions (single runner, scale=${{ needs.plan.outputs.scale }})."
+
+  # ——— MODE 2: PARALEL MULTI-RUNNER (CEPAT UNTUK VIDEO 10 MENIT) ———
+  render-chunk:
+    needs: plan
+    if: needs.plan.outputs.is_parallel == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.plan.outputs.chunks_json) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Render chunk ${{ matrix.chunk.idx }} (${{ matrix.chunk.range }})
+        env:
+          COMP: ${{ needs.plan.outputs.comp }}
+          SCALE: ${{ needs.plan.outputs.scale }}
+          IDX: ${{ matrix.chunk.idx }}
+          RANGE: ${{ matrix.chunk.range }}
+        run: |
+          mkdir -p out/chunks
+          npx remotion render "$ENTRY" "$COMP" "out/chunks/chunk_${IDX}.mp4" \
+            --browser-executable=/usr/bin/google-chrome \
+            --gl=swangle \
+            --concurrency=2 \
+            --timeout=120000 \
+            --scale="$SCALE" \
+            --frames="$RANGE"
+          ls -lh "out/chunks/chunk_${IDX}.mp4"
+
+      - name: Upload chunk ${{ matrix.chunk.idx }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.idx }}
+          path: out/chunks/chunk_${{ matrix.chunk.idx }}.mp4
+          retention-days: 1
+
+  merge-chunks:
+    needs: [plan, render-chunk]
+    if: needs.plan.outputs.is_parallel == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download semua chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Gabungkan chunk dengan FFmpeg
+        env:
+          OUT: ${{ inputs.out_name }}
+        run: |
+          mkdir -p out
+          ls -1 chunks/chunk_*.mp4 | sort | sed "s|^|file '$PWD/|" | sed "s|$|'|" > concat.txt
+          cat concat.txt
+          ffmpeg -y -f concat -safe 0 -i concat.txt \
+            -c:v copy -c:a aac -b:a 192k -movflags +faststart \
+            "out/${OUT}.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -of compact "out/${OUT}.mp4"
+          ls -lh "out/${OUT}.mp4"
+
+      - name: Simpan hasil final sebagai Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.out_name }}
+          path: out/${{ inputs.out_name }}.mp4
+          retention-days: 14
+
+      - name: Publish ke GitHub Release (opsional)
+        if: ${{ inputs.publish_release }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUT: ${{ inputs.out_name }}
+          COMP: ${{ needs.plan.outputs.comp }}
+        run: |
+          TAG="render-${OUT}-run${{ github.run_number }}"
+          gh release create "$TAG" "out/${OUT}.mp4" \
+            --title "Render: ${COMP} (${OUT})" \
+            --notes "Dirender paralel (${{ inputs.parallel_chunks }} runner) oleh GitHub Actions (scale=${{ needs.plan.outputs.scale }})."

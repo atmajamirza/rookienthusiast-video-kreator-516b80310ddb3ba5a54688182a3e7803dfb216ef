@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Kreator Studio — Panji Sejarah</title>
+  <style>
+    :root {
+      --bg-canvas: #121317;
+      --bg-card: #1a1c22;
+      --bg-elevated: #232630;
+      --text-main: #eef0f4;
+      --text-muted: #98a0b0;
+      --text-subtle: #6b7282;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+
+      --vk-gold: #d4a438;
+      --vk-gold-hover: #e6b94c;
+      --vk-gold-soft: rgba(212, 164, 56, 0.14);
+      --vk-gold-ink: #171308;
+      --vk-success: #38b87c;
+      --vk-danger: #e25c5c;
+      --vk-warning: #e5a33a;
+
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-sm: 7px;
+      --radius-md: 11px;
+      --radius-lg: 15px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--vk-gold-soft); border: 1.5px solid var(--vk-gold);
+      display: grid; place-items: center; color: var(--vk-gold);
+      font-weight: 800; font-size: 14px;
+    }
+    .brand-title { font-weight: 700; font-size: 17px; letter-spacing: -0.015em; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      color: var(--text-main); font-size: 12px; cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .status-pill:hover { border-color: var(--vk-gold); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vk-success); }
+    .dot.warn { background: var(--vk-warning); }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .card-title {
+      font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-badge {
+      display: inline-grid; place-items: center;
+      width: 21px; height: 21px; border-radius: 6px;
+      background: var(--vk-gold-soft); color: var(--vk-gold);
+      font-size: 11.5px; font-weight: 700;
+    }
+    .hint { font-size: 12px; color: var(--text-muted); }
+
+    /* Segmented toggle */
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 3px; gap: 3px;
+    }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg button {
+      border: none; background: transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: all 0.15s;
+    }
+    .seg button.active {
+      background: var(--bg-elevated); color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Grids & inputs */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+
+    label.field {
+      display: flex; flex-direction: column; gap: 5px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; background: var(--bg-canvas); color: var(--text-main);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+      padding: 8px 11px; font-family: inherit; font-size: 13px; outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+      border-color: var(--vk-gold);
+    }
+    textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+    textarea.script-box { min-height: 155px; font-size: 13.5px; }
+
+    /* Sub-boxes */
+    .sub-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sub-box.gold-outline {
+      border-color: rgba(212, 164, 56, 0.45);
+      background: linear-gradient(180deg, rgba(212, 164, 56, 0.06), var(--bg-canvas) 60%);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px 12px; text-align: center; cursor: pointer;
+      background: var(--bg-canvas); transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--vk-gold); background: var(--vk-gold-soft);
+    }
+    .dropzone-title { font-weight: 600; font-size: 13px; color: var(--text-main); }
+    .dropzone-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Chips & Tag Toolbar */
+    .chip-wrap {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      max-height: 148px; overflow-y: auto; padding-right: 2px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px;
+      background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+      color: var(--text-muted); cursor: pointer; transition: all 0.12s; max-width: 100%;
+    }
+    .chip span.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
+    .chip:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .chip.selected {
+      background: var(--vk-gold-soft); border-color: var(--vk-gold);
+      color: var(--text-main); font-weight: 600;
+    }
+    .chip .tag { font-size: 9.5px; text-transform: uppercase; opacity: 0.78; font-family: var(--font-mono); }
+    .chip-del {
+      display: inline-grid; place-items: center;
+      width: 17px; height: 17px; margin-left: 2px; margin-right: -4px;
+      border-radius: 50%; border: none; background: transparent;
+      color: var(--text-subtle); font-size: 13px; line-height: 1;
+      cursor: pointer; padding: 0; transition: all 0.12s;
+    }
+    .chip-del:hover {
+      background: rgba(226, 92, 92, 0.22);
+      color: var(--vk-danger);
+    }
+    .sub-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+
+    .expr-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    }
+    .expr-btn {
+      padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-family: var(--font-mono);
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      color: var(--vk-gold); cursor: pointer; transition: all 0.12s;
+    }
+    .expr-btn:hover { border-color: var(--vk-gold); background: var(--vk-gold-soft); }
+
+    /* Audio Preview Player */
+    .audio-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--vk-gold);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    audio { width: 100%; height: 36px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-elevated); color: var(--text-main);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 9px 15px; cursor: pointer; transition: all 0.15s; text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--vk-gold); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--vk-gold); border-color: var(--vk-gold); color: var(--vk-gold-ink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--vk-gold-hover); border-color: var(--vk-gold-hover);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-danger {
+      border-color: rgba(226, 92, 92, 0.45); color: var(--vk-danger);
+      background: rgba(226, 92, 92, 0.08);
+    }
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--vk-danger); background: rgba(226, 92, 92, 0.18);
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .actions-row .grow { flex: 1 1 220px; }
+
+    .check-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--text-muted); cursor: pointer;
+    }
+    .check-row input { accent-color: var(--vk-gold); cursor: pointer; }
+
+    /* Account & session rows */
+    .credit-box {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .credit-val {
+      font-size: 20px; font-weight: 800; color: var(--vk-gold);
+      font-variant-numeric: tabular-nums; margin-top: 2px;
+    }
+    .profile-list, .session-list { display: flex; flex-direction: column; gap: 8px; }
+    .profile-row, .session-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .profile-row.is-default {
+      border-color: var(--vk-gold);
+      background: linear-gradient(90deg, var(--vk-gold-soft), transparent 70%);
+    }
+    .profile-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .profile-name { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px; }
+    .badge-default {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+      background: var(--vk-gold); color: var(--vk-gold-ink); letter-spacing: 0.03em;
+    }
+    .badge-state {
+      font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+      background: var(--bg-elevated); color: var(--text-muted); font-family: var(--font-mono);
+    }
+    .badge-state.running { background: rgba(56, 184, 124, 0.16); color: var(--vk-success); }
+    .profile-email { font-size: 12px; color: var(--text-muted); word-break: break-all; }
+    .login-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .login-row input { flex: 1 1 200px; }
+
+    /* Toast */
+    .toast {
+      border-radius: var(--radius-md); padding: 10px 13px; font-size: 12.5px;
+      border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+      color: var(--text-main); display: none;
+    }
+    .toast.show { display: block; }
+    .toast.ok { border-color: var(--vk-success); color: var(--vk-success); }
+    .toast.err { border-color: var(--vk-danger); color: var(--vk-danger); }
+    .toast.info { border-color: var(--vk-gold); color: var(--text-main); }
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-mark">VK</div>
+        <div>
+          <div class="brand-title">Video Kreator Studio</div>
+          <div class="brand-sub">Panji Sejarah · VO Expressive TTS + Remotion + Google Flow</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="agyStatusPill" class="status-pill" title="Status koneksi ke sesi chat Antigravity IDE">
+          <span id="agyDot" class="dot warn"></span>
+          <span id="agyStatusText">Mengecek AGY IDE…</span>
+        </div>
+        <button id="headerAccountPill" class="status-pill" type="button" title="Lompat ke panel akun Google Flow">
+          <span id="headerDot" class="dot"></span>
+          <span id="headerAccountText">Memuat profil…</span>
+        </button>
+        <button id="btnRefreshAll" class="btn btn-sm" type="button">Refresh</button>
+      </div>
+    </div>
+
+    <div id="globalToast" class="toast"></div>
+
+    <!-- SECTION 1: STUDIO INPUT VO (GENERATE OTOMATIS BEREKSPRESI + UPLOAD AUDIO) -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">1</span> Studio Input VO (Naskah & Generate TTS Berekspresi)</div>
+        <span id="voSelectedLabel" class="hint">Generate Otomatis</span>
+      </div>
+
+      <div class="seg" role="tablist">
+        <button id="tabVoAuto" type="button" class="active">Generate Otomatis VO (Naskah → Audio)</button>
+        <button id="tabVoFile" type="button">Upload / Pilih File Audio VO</button>
+      </div>
+
+      <!-- TAB A: GENERATE OTOMATIS VO -->
+      <div id="voAutoPanel" style="display:flex;flex-direction:column;gap:12px;">
+        <!-- Mesin TTS Selector -->
+        <div class="seg seg-3" role="tablist">
+          <button id="engGemini" type="button" class="active">Gemini TTS (3.8 / 2.5 · 30 Suara &amp; Ekspresi)</button>
+          <button id="engEdge" type="button">Edge Neural TTS (10 Suara · 0 Key)</button>
+          <button id="engPratamaRef" type="button">★ Suara Pratama (Sampel & VoxCPM2)</button>
+        </div>
+
+        <!-- Panel API Key Free Tier & Pilihan Model Gemini TTS -->
+        <div id="geminiKeyBox" class="sub-box">
+          <div class="card-head">
+            <div style="font-weight:600;font-size:12.5px;">API Key Google AI Studio (Free Tier — Rp 0) & Model TTS</div>
+            <span id="geminiKeyStatus" class="hint">Belum disetel</span>
+          </div>
+          <div class="login-row">
+            <input id="geminiApiKeyInput" type="password" placeholder="Tempel API key gratis dari aistudio.google.com/apikey (tersimpan lokal di .env.local)" />
+            <button id="btnSaveGeminiKey" class="btn btn-sm" type="button">Simpan Key</button>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              Model Gemini TTS
+              <select id="geminiModelSelect">
+                <option value="gemini-3.8-flash-tts" selected>gemini-3.8-flash-tts (Flagship · Voice Design &amp; Vocal Bursts)</option>
+                <option value="gemini-2.5-flash-preview-tts">gemini-2.5-flash-preview-tts (Cepat · Hemat Kuota Free Tier)</option>
+                <option value="gemini-2.5-pro-preview-tts">gemini-2.5-pro-preview-tts (Ekspresi Pro · Kuota Lebih Ketat)</option>
+                <option value="custom">Model Kustom (ketik ID model di sebelah)…</option>
+              </select>
+            </label>
+            <label id="geminiCustomModelWrap" class="field hidden">
+              ID Model Kustom
+              <input id="geminiCustomModelInput" type="text" placeholder="contoh: gemini-2.5-flash-tts" />
+            </label>
+          </div>
+          <div class="hint">Gratis tanpa kartu kredit. Jika kuota satu model sedang penuh (429), cukup ganti ke model Gemini TTS lain atau beralih ke tab <strong>Edge Neural TTS</strong>.</div>
+        </div>
+
+        <!-- Panel Sampel Suara Pratama & Info VoxCPM2 -->
+        <div id="pratamaRefBox" class="sub-box gold-outline hidden">
+          <div class="card-head">
+            <div style="font-weight:700;font-size:13px;color:var(--vk-gold);">★ Suara Referensi Pratama (Tersimpan di assets/voices/pratama.mp3)</div>
+            <span class="badge-default">SUARA UTAMA</span>
+          </div>
+          <audio id="pratamaRefAudio" controls preload="none"></audio>
+          <div class="hint">
+            Audio referensi ini sudah tersimpan resmi di proyek (<span class="mono">assets/voices/pratama_ref.wav</span> + transkrip <span class="mono">pratama.txt</span>).
+            Untuk kloning 100% persis suara Pratama gratis dengan GPU L4/A100 Google AI Pro Anda, buka notebook <span class="mono">tools/voxcpm_colab.ipynb</span> di Google Colab; atau langsung klik tab <strong>Gemini 2.5 TTS → ★ Pratama Style</strong> / <strong>Edge Neural TTS → ★ Pratama-Style</strong> untuk generate instan di sini!
+          </div>
+        </div>
+
+        <!-- Pilihan Suara, Tempo, Pitch & Nama File -->
+        <div class="grid-4">
+          <label class="field">
+            Suara Narasi
+            <select id="voVoice"></select>
+          </label>
+          <label class="field">
+            Tempo Narasi
+            <select id="voTempo">
+              <option value="0.92">0.92× (Khidmat / Pelan)</option>
+              <option value="1.00" selected>1.00× (Normal Alami)</option>
+              <option value="1.08">1.08× (Dokumenter Ringan)</option>
+              <option value="1.15">1.15× (Dokumenter Dinamis)</option>
+              <option value="1.20">1.20× (Cepat / Shorts)</option>
+            </select>
+          </label>
+          <label class="field">
+            Nada / Pitch (Edge)
+            <select id="voPitch">
+              <option value="-4">Lebih Berat (-4 Hz)</option>
+              <option value="-2">Hangat (-2 Hz)</option>
+              <option value="0" selected>Natural (0 Hz)</option>
+              <option value="2">Lebih Cerah (+2 Hz)</option>
+            </select>
+          </label>
+          <label class="field">
+            Nama File Simpan (.mp3)
+            <input id="voOutputName" type="text" placeholder="mis. tembok-theodosius" />
+          </label>
+        </div>
+
+        <!-- Arahan Ekspresi Global (gaya ElevenLabs / Sutradara) -->
+        <label class="field">
+          Arahan Ekspresi & Gaya Bicara (seperti Voice Direction / ElevenLabs)
+          <input id="voStylePrompt" type="text" value="Gaya Pratama: narator pria Indonesia hangat, sinematik, penuh dinamika emosi seperti ElevenLabs, jeda alami, artikulasi sangat jernih." />
+        </label>
+
+        <!-- Input Naskah: Upload MD/TXT/DOCX + Pilih dari naskah/ + Editor Langsung -->
+        <div class="sub-box">
+          <div class="card-head">
+            <div style="font-weight:700;font-size:12.5px;">Input Naskah VO (Upload .MD / .TXT / .DOCX atau Tulis Langsung)</div>
+            <span id="scriptStats" class="hint">0 kata · estimasi 0:00</span>
+          </div>
+
+          <div class="grid-2">
+            <div id="scriptDropzone" class="dropzone" style="padding:10px;">
+              <div class="dropzone-title">Upload File Naskah (.md, .txt, .docx)</div>
+              <div class="dropzone-sub">Teks otomatis diekstrak ke editor di bawah</div>
+              <input id="scriptFileInput" type="file" accept=".md,.txt,.docx" class="hidden" />
+            </div>
+            <div>
+              <div class="hint" style="margin-bottom:5px;">Atau muat dari folder <span class="mono">naskah/</span>:</div>
+              <div id="workspaceScriptsList" class="chip-wrap" style="max-height:74px;"></div>
+            </div>
+          </div>
+
+          <!-- Toolbar Tag Ekspresi -->
+          <div class="expr-bar">
+            <span class="hint" style="margin-right:4px;">Sisip Ekspresi:</span>
+            <button type="button" class="expr-btn" data-tag="[jeda 0.5s]">+ jeda 0.5s</button>
+            <button type="button" class="expr-btn" data-tag="[jeda 1s]">+ jeda 1s</button>
+            <button type="button" class="expr-btn" data-tag="[hela napas]">+ hela napas</button>
+            <button type="button" class="expr-btn" data-tag="[bisik]">+ bisik</button>
+            <button type="button" class="expr-btn" data-tag="[dramatis]">+ dramatis</button>
+            <button type="button" class="expr-btn" data-tag="[hangat]">+ hangat</button>
+            <button type="button" class="expr-btn" data-tag="[serius]">+ serius</button>
+            <button type="button" class="expr-btn" data-tag="[semangat]">+ semangat</button>
+            <button type="button" class="expr-btn" data-tag="[pelan]">+ pelan</button>
+            <button type="button" class="expr-btn" data-tag="[normal]">+ normal</button>
+          </div>
+
+          <textarea id="voScriptInput" class="script-box" placeholder="Tulis atau tempel naskah VO di sini... Contoh:&#10;[dramatis] Selama lebih dari seribu tahun, satu kota menolak jatuh. [jeda 1s] [hela napas] Namun malam itu... [bisik] segalanya berubah."></textarea>
+
+          <div class="actions-row">
+            <button id="btnGenerateVo" class="btn btn-primary grow" type="button">Generate & Preview Audio VO</button>
+            <button id="btnClearScript" class="btn btn-sm" type="button">Bersihkan Naskah</button>
+          </div>
+        </div>
+
+        <!-- Hasil Preview & Simpan Audio VO -->
+        <div id="voPreviewCard" class="audio-card hidden">
+          <div class="card-head">
+            <div>
+              <div style="font-weight:700;color:var(--vk-gold);">Hasil Audio VO Siap Diputar & Tersimpan!</div>
+              <div id="voPreviewMeta" class="hint mono"></div>
+            </div>
+            <div style="display:flex;gap:7px;">
+              <a id="btnDownloadVo" class="btn btn-primary btn-sm" href="#" download>Simpan / Unduh MP3</a>
+            </div>
+          </div>
+          <audio id="voPreviewAudio" controls></audio>
+        </div>
+      </div>
+
+      <!-- TAB B: UPLOAD / PILIH FILE AUDIO VO -->
+      <div id="voFilePanel" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div id="voDropzone" class="dropzone">
+          <div class="dropzone-title">Klik atau tarik file audio VO ke sini</div>
+          <div class="dropzone-sub">Mendukung .mp3, .wav, .m4a, .ogg (tersimpan otomatis ke public/audio/)</div>
+          <input id="voFileInput" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac" class="hidden" />
+        </div>
+        <div>
+          <div class="hint" style="margin-bottom:6px;">Audio yang sudah ada di <span class="mono">public/audio/</span> (klik untuk pilih & putar):</div>
+          <div id="voExistingList" class="chip-wrap"></div>
+        </div>
+        <div id="existingAudioPlayerWrap" class="hidden">
+          <audio id="existingAudioPlayer" controls></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INPUT ASET -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">2</span> Input Aset (Referensi Gambar & Klip)</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="assetCountLabel" class="hint">0 dipilih</span>
+          <button id="btnClearAssetSel" class="btn btn-sm" type="button">Batal Pilih</button>
+          <button id="btnDeleteAllAssets" class="btn btn-sm btn-danger" type="button">Hapus Semua</button>
+        </div>
+      </div>
+
+      <div id="assetDropzone" class="dropzone">
+        <div class="dropzone-title">Klik atau tarik gambar / klip referensi ke sini</div>
+        <div class="dropzone-sub">Multi-file .png, .jpg, .webp, .mp4 (tersimpan ke assets/ui-uploads/)</div>
+        <input id="assetFileInput" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.mp4,.mov,.webm" class="hidden" />
+      </div>
+
+      <div id="uploadedAssetsBlock" class="hidden">
+        <div class="sub-head">
+          <span class="hint">Aset Upload (<span class="mono">assets/ui-uploads/</span>):</span>
+          <button id="btnDeleteAllUploads" class="btn btn-sm btn-danger" type="button">Hapus Semua Upload</button>
+        </div>
+        <div id="uploadedAssetsList" class="chip-wrap"></div>
+      </div>
+
+      <div>
+        <div class="sub-head">
+          <span class="hint">Preset Aset Proyek (<span class="mono">assets/flow/</span> — klik untuk pilih/batal, klik <strong>×</strong> untuk hapus):</span>
+          <button id="btnDeleteAllFlow" class="btn btn-sm btn-danger" type="button">Hapus Semua Preset</button>
+        </div>
+        <div id="flowAssetsList" class="chip-wrap"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KOTAK PROMPT & KIRIM KE SESI CHAT AGY IDE -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">3</span> Kotak Prompt & Kirim ke Sesi Chat Antigravity IDE</div>
+        <span class="hint">Klik OK → langsung membuka sesi chat baru di AGY IDE</span>
+      </div>
+
+      <div class="grid-4">
+        <label class="field">
+          Format Video
+          <select id="videoFormat">
+            <option value="Long 16:9 (1920x1080)">Long 16:9 (1920×1080)</option>
+            <option value="Short 9:16 (1080x1920)">Short 9:16 (1080×1920)</option>
+          </select>
+        </label>
+        <label class="field">
+          Target Durasi
+          <select id="videoDuration">
+            <option value="Sesuai durasi VO" selected>Sesuai durasi VO</option>
+            <option value="60 detik">60 detik (Short)</option>
+            <option value="90 detik">90 detik (Short)</option>
+            <option value="5 menit">5 menit</option>
+            <option value="10 menit">10 menit</option>
+          </select>
+        </label>
+        <label class="field">
+          Strategi Visual Flow
+          <select id="visualStrategy">
+            <option value="Hybrid (Ilustrasi Ken Burns + Peta + Klip Klimaks Veo Lite)" selected>Hybrid (Hemat Kredit)</option>
+            <option value="Full Ilustrasi AI (Ken Burns) + Peta Animasi">Full Ilustrasi (Paling Hemat)</option>
+            <option value="Dominan Klip Video Gerak Google Flow">Dominan Klip Video</option>
+          </select>
+        </label>
+        <label class="field">
+          Model Sesi AGY
+          <select id="agyModel">
+            <option value="pro" selected>Pro (Terbaik untuk produksi)</option>
+            <option value="flash">Flash (Lebih cepat)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        Prompt / Instruksi Video
+        <textarea id="promptInput" placeholder="Contoh: Buatkan video Short 4 Tembok Theodosius Konstantinopel memakai VO yang barusan saya generate, aset Flow, subtitle karaoke, dan render final ke out/..."></textarea>
+      </label>
+
+      <label class="check-row">
+        <input id="followChannelRules" type="checkbox" checked />
+        Ikuti penuh pakem channel Panji Sejarah (CLAUDE.md: faceless, akurat sejarah, tanpa simbol terlarang)
+      </label>
+
+      <div class="actions-row">
+        <button id="btnSendAgy" class="btn btn-primary grow" type="button">OK · Mulai di Sesi Chat Antigravity IDE</button>
+        <button id="btnCopyPrompt" class="btn" type="button">Salin Prompt</button>
+      </div>
+
+      <div id="recentSessionsBlock" class="hidden" style="margin-top:4px;">
+        <div class="hint" style="margin-bottom:6px;">Sesi Chat Antigravity dari Studio ini:</div>
+        <div id="recentSessionsList" class="session-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MANAJEMEN AKUN GOOGLE FLOW (gflow) -->
+    <section id="gflowSection" class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">4</span> Manajemen Akun Google Flow (<span class="mono">gflow</span>)</div>
+        <button id="btnAuthRefresh" class="btn btn-sm" type="button">gflow auth list</button>
+      </div>
+
+      <div class="credit-box">
+        <div>
+          <div class="hint">Verifikasi Akun & Kredit Aktif (<span class="mono">gflow credits</span>)</div>
+          <div id="creditEmail" style="font-weight:600;margin-top:2px;">Memuat…</div>
+          <div id="creditVal" class="credit-val">—</div>
+        </div>
+        <button id="btnCheckCredits" class="btn btn-sm" type="button">Cek Kredit Aktif</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div class="hint">1. Login dengan akun Google baru (<span class="mono">gflow auth login --browser chrome</span>)</div>
+        <div class="login-row">
+          <input id="newProfileName" type="text" placeholder="Nama profil baru (mis. akun-2; kosongkan = otomatis)" />
+          <button id="btnCopyLoginCmd" class="btn btn-primary btn-sm" type="button">Salin Perintah Login</button>
+          <button id="btnLoginChrome" class="btn btn-sm" type="button">Coba Buka Chrome</button>
+        </div>
+        <div id="loginCmdPreview" class="mono" style="background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:7px 10px;color:var(--vk-gold);user-select:all;">gflow auth login --browser chrome --profile akun-2</div>
+        <div class="hint">Klik <strong>Salin Perintah Login</strong> → tempel di PowerShell Windows biasa Anda agar Chrome muncul normal → selesaikan login hingga editor Flow terbuka → klik <strong>gflow auth list</strong>.</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="hint">2. Daftar akun tersimpan & pindah/hapus akun (<span class="mono">gflow auth use</span> / <span class="mono">gflow auth logout</span>)</div>
+        <div id="profileList" class="profile-list"></div>
+      </div>
+
+      <div class="hint">Setelah ganti akun default, MCP <span class="mono">gflow</span> di Antigravity otomatis memakai profil default baru tanpa perlu edit <span class="mono">mcp_config.json</span> lagi.</div>
+    </section>
+  </div>
+
+  <script>
+    const GEMINI_VOICES = [
+      {id: 'pratama_gemini', label: '★ Pratama Style (Pria · Hangat Ekspresif · Utama)'},
+      {id: 'Charon', label: 'Charon (Pria · Informatif & Dokumenter)'},
+      {id: 'Alnilam', label: 'Alnilam (Pria · Berat Epik Sejarah)'},
+      {id: 'Orus', label: 'Orus (Pria · Tegas & Berwibawa)'},
+      {id: 'Fenrir', label: 'Fenrir (Pria · Antusias & Bertenaga)'},
+      {id: 'Enceladus', label: 'Enceladus (Pria · Lembut & Hela Napas)'},
+      {id: 'Sadaltager', label: 'Sadaltager (Pria · Bijaksana & Terpelajar)'},
+      {id: 'Iapetus', label: 'Iapetus (Pria · Jernih & Tegas)'},
+      {id: 'Puck', label: 'Puck (Pria · Ceria & Komunikatif)'},
+      {id: 'Gacrux', label: 'Gacrux (Pria · Matang & Berkarisma)'},
+      {id: 'Rasalgethi', label: 'Rasalgethi (Pria · Pencerita Mengalir)'},
+      {id: 'Schedar', label: 'Schedar (Pria · Stabil & Seimbang)'},
+      {id: 'Umbriel', label: 'Umbriel (Pria · Santai & Akrab)'},
+      {id: 'Algenib', label: 'Algenib (Pria · Dalam & Dramatis)'},
+      {id: 'Algieba', label: 'Algieba (Pria · Halus & Elegan)'},
+      {id: 'Achird', label: 'Achird (Pria · Ramah & Hangat)'},
+      {id: 'Zubenelgenubi', label: 'Zubenelgenubi (Pria · Kasual Podcast)'},
+      {id: 'Kore', label: 'Kore (Wanita · Tegas & Profesional)'},
+      {id: 'Aoede', label: 'Aoede (Wanita · Ringan & Ekspresif)'},
+      {id: 'Sulafat', label: 'Sulafat (Wanita · Hangat & Ramah)'},
+      {id: 'Vindemiatrix', label: 'Vindemiatrix (Wanita · Lembut & Empatik)'},
+      {id: 'Leda', label: 'Leda (Wanita · Muda & Dinamis)'},
+      {id: 'Zephyr', label: 'Zephyr (Wanita · Cerah & Bersemangat)'},
+      {id: 'Achernar', label: 'Achernar (Wanita · Halus & Jernih)'},
+      {id: 'Autonoe', label: 'Autonoe (Wanita · Cerah & Percaya Diri)'},
+      {id: 'Callirrhoe', label: 'Callirrhoe (Wanita · Santai & Mengalir)'},
+      {id: 'Despina', label: 'Despina (Wanita · Mulus & Elegan)'},
+      {id: 'Erinome', label: 'Erinome (Wanita · Jernih Edukasi)'},
+      {id: 'Laomedeia', label: 'Laomedeia (Wanita · Ceria & Energik)'},
+      {id: 'Pulcherrima', label: 'Pulcherrima (Wanita · Penuh Semangat)'},
+      {id: 'Sadachbia', label: 'Sadachbia (Wanita · Hidup & Atraktif)'},
+    ];
+
+    const EDGE_VOICES = [
+      {id: 'pratama_edge', label: '★ Pratama-Style (Ardi · Hangat + Mastering EQ)'},
+      {id: 'ardi_dokumenter', label: 'Ardi · Dokumenter Sejarah Berat'},
+      {id: 'ardi_santai', label: 'Ardi · Bercerita Santai / Podcast'},
+      {id: 'ardi_semangat', label: 'Ardi · Semangat / Cepat Shorts'},
+      {id: 'ardi_khidmat', label: 'Ardi · Pelan & Khidmat'},
+      {id: 'gadis_halus', label: 'Gadis · Narator Wanita Halus'},
+      {id: 'gadis_edukasi', label: 'Gadis · Edukasi Cerah'},
+      {id: 'gadis_dramatis', label: 'Gadis · Dramatis Mendalam'},
+      {id: 'osman_pria', label: 'Osman · Pria Melayu Klasik'},
+      {id: 'yasmin_wanita', label: 'Yasmin · Wanita Melayu Lembut'},
+    ];
+
+    const state = {
+      workspaceRoot: '',
+      audioFiles: [],
+      uploadedAssets: [],
+      flowAssets: [],
+      scriptFiles: [],
+      profiles: [],
+      sessions: [],
+      pratamaRefUrl: null,
+      hasGeminiKey: false,
+      maskedGeminiKey: '',
+      agyConnected: false,
+    };
+
+    let voMode = 'auto';
+    let ttsEngine = 'gemini';
+    let selectedVoPath = null;
+    const selectedAssets = new Set();
+    let activeCredit = null;
+    let pendingLogoutProfile = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, kind = 'info') {
+      const el = $('globalToast');
+      el.textContent = msg;
+      el.className = `toast show ${kind}`;
+    }
+
+    function formatBytes(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function formatSec(s) {
+      const m = Math.floor(s / 60);
+      const r = Math.round(s % 60);
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    function defaultProfile() {
+      return state.profiles.find((p) => p.is_default) || state.profiles[0];
+    }
+
+    async function api(path, options = {}) {
+      const res = await fetch(path, options);
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data?.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function populateVoices() {
+      const sel = $('voVoice');
+      const prev = sel.value;
+      const list = ttsEngine === 'gemini' ? GEMINI_VOICES : EDGE_VOICES;
+      sel.innerHTML = '';
+      for (const v of list) {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        sel.appendChild(opt);
+      }
+      if (list.some((v) => v.id === prev)) sel.value = prev;
+    }
+
+    function updateScriptStats() {
+      const txt = $('voScriptInput').value.replace(/\[[^\]]+\]/g, ' ').trim();
+      const words = txt ? txt.split(/\s+/).length : 0;
+      const tempo = Number($('voTempo').value || 1.0);
+      const estSec = Math.round((words / (2.35 * tempo)));
+      $('scriptStats').textContent = `${words} kata · estimasi ${formatSec(estSec)}`;
+    }
+
+    function renderHeader() {
+      $('agyDot').className = state.agyConnected ? 'dot' : 'dot warn';
+      $('agyStatusText').textContent = state.agyConnected ? 'AGY IDE Terhubung' : 'AGY Offline (Mode Salin)';
+      $('btnSendAgy').disabled = !state.agyConnected;
+
+      const def = defaultProfile();
+      if (!def) {
+        $('headerDot').className = 'dot warn';
+        $('headerAccountText').textContent = 'Belum login gflow';
+        return;
+      }
+      $('headerDot').className = def.cookies_present ? 'dot' : 'dot warn';
+      const credStr =
+        activeCredit && activeCredit.profile === def.name && activeCredit.credits != null
+          ? ` · ${activeCredit.credits} kredit`
+          : '';
+      $('headerAccountText').textContent = `${def.name}${credStr}`;
+    }
+
+    function renderVoSection() {
+      $('tabVoAuto').classList.toggle('active', voMode === 'auto');
+      $('tabVoFile').classList.toggle('active', voMode === 'file');
+      $('voAutoPanel').classList.toggle('hidden', voMode !== 'auto');
+      $('voFilePanel').classList.toggle('hidden', voMode !== 'file');
+
+      $('engGemini').classList.toggle('active', ttsEngine === 'gemini');
+      $('engEdge').classList.toggle('active', ttsEngine === 'edge');
+      $('engPratamaRef').classList.toggle('active', ttsEngine === 'pratama_ref');
+
+      $('geminiKeyBox').classList.toggle('hidden', ttsEngine !== 'gemini');
+      $('pratamaRefBox').classList.toggle('hidden', ttsEngine !== 'pratama_ref');
+      if (state.pratamaRefUrl && $('pratamaRefAudio').getAttribute('src') !== state.pratamaRefUrl) {
+        $('pratamaRefAudio').setAttribute('src', state.pratamaRefUrl);
+      }
+
+      $('geminiKeyStatus').textContent = state.hasGeminiKey
+        ? `Tersimpan (${state.maskedGeminiKey})`
+        : 'Belum disetel (gratis di aistudio.google.com)';
+
+      if (selectedVoPath) {
+        $('voSelectedLabel').textContent = `Audio aktif: ${selectedVoPath.split('/').pop()}`;
+      } else {
+        $('voSelectedLabel').textContent = ttsEngine === 'gemini' ? 'Gemini 2.5 TTS (30 Suara)' : 'Edge Neural TTS (10 Suara)';
+      }
+
+      // Workspace scripts list
+      const scWrap = $('workspaceScriptsList');
+      scWrap.innerHTML = '';
+      if (state.scriptFiles.length === 0) {
+        scWrap.innerHTML = '<span class="hint">Belum ada file di naskah/</span>';
+      } else {
+        for (const sf of state.scriptFiles) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.title = sf.relPath;
+          chip.innerHTML = `<span class="tag">${sf.ext}</span><span class="name">${sf.name}</span>`;
+          chip.onclick = () => loadWorkspaceScript(sf.relPath);
+          scWrap.appendChild(chip);
+        }
+      }
+
+      // Existing audio files list
+      const list = $('voExistingList');
+      list.innerHTML = '';
+      if (state.audioFiles.length === 0) {
+        list.innerHTML = '<span class="hint">Belum ada file audio di public/audio/</span>';
+      } else {
+        for (const f of state.audioFiles) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = `chip ${selectedVoPath === f.relPath ? 'selected' : ''}`;
+          chip.title = `${f.relPath} (${formatBytes(f.sizeBytes)})`;
+          chip.innerHTML = `<span class="tag">${f.ext}</span><span class="name">${f.name}</span>`;
+          chip.onclick = () => {
+            selectedVoPath = selectedVoPath === f.relPath ? null : f.relPath;
+            if (selectedVoPath) {
+              $('existingAudioPlayer').src = `/media/${selectedVoPath}`;
+              $('existingAudioPlayerWrap').classList.remove('hidden');
+            } else {
+              $('existingAudioPlayerWrap').classList.add('hidden');
+            }
+            renderVoSection();
+          };
+          list.appendChild(chip);
+        }
+      }
+      updateScriptStats();
+    }
+
+    function renderAssetList(containerId, items) {
+      const wrap = $(containerId);
+      wrap.innerHTML = '';
+      for (const item of items) {
+        const chip = document.createElement('div');
+        const sel = selectedAssets.has(item.relPath);
+        chip.className = `chip ${sel ? 'selected' : ''}`;
+        chip.title = `${item.relPath} (${formatBytes(item.sizeBytes)})`;
+        const shortLabel = item.relPath.replace(/^assets\/(flow|ui-uploads)\//, '');
+        chip.innerHTML = `<span class="tag">${item.kind === 'video' ? 'vid' : 'img'}</span><span class="name">${shortLabel}</span>`;
+        chip.onclick = () => {
+          if (selectedAssets.has(item.relPath)) selectedAssets.delete(item.relPath);
+          else selectedAssets.add(item.relPath);
+          renderAssetsSection();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'chip-del';
+        delBtn.title = `Hapus permanen ${shortLabel}`;
+        delBtn.textContent = '×';
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteSingleAsset(item.relPath, shortLabel);
+        };
+        chip.appendChild(delBtn);
+        wrap.appendChild(chip);
+      }
+    }
+
+    async function deleteSingleAsset(relPath, label) {
+      if (!window.confirm(`Hapus file aset "${label}" dari komputer?`)) return;
+      try {
+        showToast(`Menghapus ${label}…`, 'info');
+        const data = await api('/api/assets/delete', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({relPath}),
+        });
+        selectedAssets.delete(relPath);
+        applyState(data);
+        showToast(`Aset "${label}" dihapus.`, 'ok');
+      } catch (e) {
+        showToast(`Gagal menghapus aset: ${e.message}`, 'err');
+      }
+    }
+
+    async function deleteAllAssets(scope) {
+      const labelMap = {
+        uploads: 'semua file di Aset Upload (assets/ui-uploads/)',
+        flow: 'semua file gambar/video di Preset Aset Proyek (assets/flow/)',
+        all: 'SEMUA file aset (Aset Upload + Preset Aset Proyek)',
+      };
+      if (!window.confirm(`Yakin ingin menghapus permanen ${labelMap[scope]}?`)) return;
+      try {
+        showToast('Menghapus aset…', 'info');
+        const data = await api('/api/assets/delete-all', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({scope}),
+        });
+        if (scope === 'all') selectedAssets.clear();
+        else if (scope === 'uploads') {
+          for (const p of Array.from(selectedAssets)) if (p.startsWith('assets/ui-uploads/')) selectedAssets.delete(p);
+        } else if (scope === 'flow') {
+          for (const p of Array.from(selectedAssets)) if (p.startsWith('assets/flow/')) selectedAssets.delete(p);
+        }
+        applyState(data);
+        showToast(`Berhasil menghapus ${data.deletedCount} file aset.`, 'ok');
+      } catch (e) {
+        showToast(`Gagal menghapus semua aset: ${e.message}`, 'err');
+      }
+    }
+
+    function renderAssetsSection() {
+      $('assetCountLabel').textContent = `${selectedAssets.size} dipilih`;
+      $('uploadedAssetsBlock').classList.toggle('hidden', state.uploadedAssets.length === 0);
+      $('btnDeleteAllFlow').classList.toggle('hidden', state.flowAssets.length === 0);
+      $('btnDeleteAllAssets').disabled = state.uploadedAssets.length + state.flowAssets.length === 0;
+      renderAssetList('uploadedAssetsList', state.uploadedAssets);
+      if (state.flowAssets.length === 0) {
+        $('flowAssetsList').innerHTML = '<span class="hint">Belum ada file di assets/flow/</span>';
+      } else {
+        renderAssetList('flowAssetsList', state.flowAssets);
+      }
+    }
+
+    function renderSessions() {
+      const block = $('recentSessionsBlock');
+      const list = $('recentSessionsList');
+      if (!state.sessions || state.sessions.length === 0) {
+        block.classList.add('hidden');
+        return;
+      }
+      block.classList.remove('hidden');
+      list.innerHTML = '';
+      for (const s of state.sessions) {
+        const row = document.createElement('div');
+        row.className = 'session-row';
+        const isRunning = s.runState === 'RUN_STATE_RUNNING';
+        row.innerHTML = `
+          <div class="profile-meta">
+            <div class="profile-name">${s.title}</div>
+            <div class="profile-email mono">ID: ${s.id}</div>
+          </div>
+          <span class="badge-state ${isRunning ? 'running' : ''}">${isRunning ? 'RUNNING' : 'IDLE'}</span>
+        `;
+        list.appendChild(row);
+      }
+    }
+
+    function renderProfilesSection() {
+      const def = defaultProfile();
+      if (activeCredit && (!def || activeCredit.profile === def.name)) {
+        $('creditEmail').textContent = `${activeCredit.profile || 'default'} (${activeCredit.email || '-'})`;
+        $('creditVal').textContent = activeCredit.credits != null ? `${activeCredit.credits} kredit` : 'Tidak terbaca';
+      } else if (def) {
+        $('creditEmail').textContent = `${def.name} (${def.google_account || '-'})`;
+        $('creditVal').textContent = 'Klik "Cek Kredit Aktif"';
+      } else {
+        $('creditEmail').textContent = 'Belum ada akun Google Flow login';
+        $('creditVal').textContent = '—';
+      }
+
+      const list = $('profileList');
+      list.innerHTML = '';
+      if (state.profiles.length === 0) {
+        list.innerHTML = '<div class="hint">Belum ada profil tersimpan.</div>';
+        return;
+      }
+
+      for (const p of state.profiles) {
+        const row = document.createElement('div');
+        row.className = `profile-row ${p.is_default ? 'is-default' : ''}`;
+        const meta = document.createElement('div');
+        meta.className = 'profile-meta';
+        meta.innerHTML = `
+          <div class="profile-name">
+            <span>${p.name}</span>
+            ${p.is_default ? '<span class="badge-default">DEFAULT</span>' : ''}
+          </div>
+          <div class="profile-email">${p.google_account || '(email tidak tercatat)'} · sesi: ${p.cookies_present ? 'aktif' : 'kosong'}</div>
+        `;
+        const btns = document.createElement('div');
+        btns.style.display = 'flex';
+        btns.style.gap = '6px';
+
+        if (!p.is_default) {
+          const btnUse = document.createElement('button');
+          btnUse.type = 'button';
+          btnUse.className = 'btn btn-sm';
+          btnUse.textContent = 'Pakai';
+          btnUse.onclick = () => switchProfile(p.name);
+          btns.appendChild(btnUse);
+        }
+
+        if (pendingLogoutProfile === p.name) {
+          const btnConfirm = document.createElement('button');
+          btnConfirm.type = 'button';
+          btnConfirm.className = 'btn btn-sm btn-danger';
+          btnConfirm.textContent = 'Ya, Hapus';
+          btnConfirm.onclick = () => logoutProfile(p.name);
+          const btnCancel = document.createElement('button');
+          btnCancel.type = 'button';
+          btnCancel.className = 'btn btn-sm';
+          btnCancel.textContent = 'Batal';
+          btnCancel.onclick = () => { pendingLogoutProfile = null; renderProfilesSection(); };
+          btns.append(btnConfirm, btnCancel);
+        } else {
+          const btnOut = document.createElement('button');
+          btnOut.type = 'button';
+          btnOut.className = 'btn btn-sm btn-danger';
+          btnOut.textContent = 'Logout';
+          btnOut.onclick = () => { pendingLogoutProfile = p.name; renderProfilesSection(); };
+          btns.appendChild(btnOut);
+        }
+        row.append(meta, btns);
+        list.appendChild(row);
+      }
+    }
+
+    function nextSuggestedProfileName() {
+      const typed = $('newProfileName').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      if (typed) return typed;
+      const names = new Set(state.profiles.map((p) => p.name));
+      let idx = Math.max(2, state.profiles.length + 1);
+      while (names.has(`akun-${idx}`)) idx++;
+      return `akun-${idx}`;
+    }
+
+    function updateLoginCmdPreview() {
+      $('loginCmdPreview').textContent = `gflow auth login --browser chrome --profile ${nextSuggestedProfileName()}`;
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderVoSection();
+      renderAssetsSection();
+      renderSessions();
+      renderProfilesSection();
+      updateLoginCmdPreview();
+    }
+
+    function applyState(data) {
+      if (data.workspaceRoot) state.workspaceRoot = data.workspaceRoot;
+      if (Array.isArray(data.audioFiles)) state.audioFiles = data.audioFiles;
+      if (Array.isArray(data.uploadedAssets)) state.uploadedAssets = data.uploadedAssets;
+      if (Array.isArray(data.flowAssets)) state.flowAssets = data.flowAssets;
+      if (Array.isArray(data.scriptFiles)) state.scriptFiles = data.scriptFiles;
+      if (Array.isArray(data.profiles)) state.profiles = data.profiles;
+      if (Array.isArray(data.sessions)) state.sessions = data.sessions;
+      if ('pratamaRefUrl' in data) state.pratamaRefUrl = data.pratamaRefUrl;
+      if (typeof data.hasGeminiKey === 'boolean') state.hasGeminiKey = data.hasGeminiKey;
+      if (typeof data.maskedGeminiKey === 'string') state.maskedGeminiKey = data.maskedGeminiKey;
+      if (typeof data.agyConnected === 'boolean') state.agyConnected = data.agyConnected;
+      renderAll();
+    }
+
+    function buildFinalPrompt() {
+      const userPrompt = $('promptInput').value.trim();
+      const format = $('videoFormat').value;
+      const duration = $('videoDuration').value;
+      const strategy = $('visualStrategy').value;
+      const followRules = $('followChannelRules').checked;
+      const def = defaultProfile();
+      const scriptText = $('voScriptInput').value.trim();
+
+      const voDesc = selectedVoPath
+        ? `File audio VO siap pakai: \`${selectedVoPath}\``
+        : `Generate TTS (${ttsEngine === 'gemini' ? 'Gemini 2.5 TTS' : 'Edge Neural TTS'}) · suara \`${$('voVoice').value}\` · tempo \`${$('voTempo').value}x\``;
+
+      const assetLines =
+        selectedAssets.size > 0
+          ? Array.from(selectedAssets).map((p) => `- \`${p}\``).join('\n')
+          : '- (Gunakan aset default proyek di `assets/flow/` sesuai kebutuhan)';
+
+      const creditNote =
+        activeCredit && def && activeCredit.profile === def.name && activeCredit.credits != null
+          ? ` (${activeCredit.credits} kredit)`
+          : '';
+
+      const lines = [
+        '## Brief Video dari Video Kreator Studio',
+        '',
+        `- **Format:** ${format}`,
+        `- **Target Durasi:** ${duration}`,
+        `- **Strategi Visual:** ${strategy}`,
+        `- **Input VO:** ${voDesc}`,
+        `- **Referensi Suara Utama (Pratama):** \`assets/voices/pratama.mp3\``,
+        `- **Akun Google Flow (gflow):** \`${def?.name || 'default'}\` (${def?.google_account || '-'})${creditNote}`,
+        `- **Pakem Channel (CLAUDE.md):** ${followRules ? 'Ya, ikuti penuh (faceless, akurat sejarah, tanpa simbol terlarang)' : 'Bebas sesuai prompt'}`,
+        '',
+        '### Aset Referensi Terpilih',
+        assetLines,
+        '',
+        '### Prompt & Instruksi',
+        userPrompt || '(Belum ada teks prompt)',
+      ];
+      if (scriptText) {
+        lines.push('', '### Naskah VO dari Studio', scriptText);
+      }
+      return lines.join('\n');
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(reader.error || new Error('Gagal membaca file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function refreshAll(silent = false) {
+      try {
+        if (!silent) showToast('Memuat ulang file workspace & profil gflow…', 'info');
+        const data = await api('/api/state');
+        applyState(data);
+        if (!silent) showToast('Workspace & profil gflow diperbarui.', 'ok');
+      } catch (e) {
+        showToast(e.message, 'err');
+      }
+    }
+
+    async function handleScriptUpload(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+      try {
+        showToast(`Membaca naskah ${file.name}…`, 'info');
+        const base64Data = await readFileAsBase64(file);
+        const data = await api('/api/script/parse', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({fileName: file.name, base64Data}),
+        });
+        $('voScriptInput').value = data.text || '';
+        if (!$('voOutputName').value.trim()) {
+          $('voOutputName').value = file.name.replace(/\.(md|txt|docx)$/i, '');
+        }
+        updateScriptStats();
+        showToast(`Naskah "${file.name}" dimuat (${data.words} kata)!`, 'ok');
+      } catch (e) {
+        showToast(`Gagal membaca ${file.name}: ${e.message}`, 'err');
+      }
+    }
+
+    async function loadWorkspaceScript(relPath) {
+      try {
+        showToast(`Memuat ${relPath}…`, 'info');
+        const data = await api('/api/script/parse', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({relPath}),
+        });
+        $('voScriptInput').value = data.text || '';
+        $('voOutputName').value = data.fileName.replace(/\.(md|txt|docx)$/i, '');
+        updateScriptStats();
+        showToast(`Naskah "${data.fileName}" dimuat (${data.words} kata).`, 'ok');
+      } catch (e) {
+        showToast(`Gagal memuat naskah: ${e.message}`, 'err');
+      }
+    }
+
+    async function saveGeminiKey() {
+      const key = $('geminiApiKeyInput').value.trim();
+      try {
+        const data = await api('/api/tts/save-key', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({apiKey: key}),
+        });
+        state.hasGeminiKey = data.hasGeminiKey;
+        state.maskedGeminiKey = data.maskedGeminiKey;
+        $('geminiApiKeyInput').value = '';
+        renderVoSection();
+        showToast(key ? `API Key Google AI Studio tersimpan (${data.maskedGeminiKey}).` : 'API Key dihapus.', 'ok');
+      } catch (e) {
+        showToast(e.message, 'err');
+      }
+    }
+
+    async function generateVoAudio() {
+      const text = $('voScriptInput').value.trim();
+      if (!text) {
+        showToast('Tulis atau upload naskah (.md/.txt/.docx) terlebih dahulu.', 'err');
+        $('voScriptInput').focus();
+        return;
+      }
+      const engineToUse = ttsEngine === 'gemini' ? 'gemini' : 'edge';
+      const btn = $('btnGenerateVo');
+      btn.disabled = true;
+      btn.textContent = engineToUse === 'gemini' ? 'Generating Gemini 2.5 TTS…' : 'Generating Expressive Edge TTS…';
+      showToast('Sedang membuat audio VO berekspresi + mastering studio…', 'info');
+
+      try {
+        const selModel = $('geminiModelSelect').value;
+        const geminiModel = selModel === 'custom' ? ($('geminiCustomModelInput').value.trim() || 'gemini-2.5-flash-preview-tts') : selModel;
+        const data = await api('/api/tts/generate', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            engine: engineToUse,
+            geminiModel,
+            text,
+            voice: $('voVoice').value,
+            style: $('voStylePrompt').value,
+            tempo: Number($('voTempo').value || 1.0),
+            pitch: Number($('voPitch').value || 0),
+            outputName: $('voOutputName').value.trim(),
+            apiKey: $('geminiApiKeyInput').value.trim(),
+          }),
+        });
+        applyState(data);
+        if (data.generated) {
+          selectedVoPath = data.generated.relPath;
+          $('voPreviewAudio').src = data.generated.url;
+          $('btnDownloadVo').href = data.generated.downloadUrl;
+          $('btnDownloadVo').setAttribute('download', data.generated.name);
+          $('voPreviewMeta').textContent = `${data.generated.relPath} · ${formatSec(data.generated.duration)} · ${formatBytes(data.generated.sizeBytes)}`;
+          $('voPreviewCard').classList.remove('hidden');
+          renderVoSection();
+          showToast(`Audio VO berhasil dibuat & disimpan ke ${data.generated.relPath}!`, 'ok');
+        }
+      } catch (e) {
+        showToast(`Gagal generate VO: ${e.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate & Preview Audio VO';
+      }
+    }
+
+    async function handleUploads(files, category) {
+      if (!files || files.length === 0) return;
+      for (const file of Array.from(files)) {
+        try {
+          showToast(`Mengunggah ${file.name}…`, 'info');
+          const base64Data = await readFileAsBase64(file);
+          const data = await api('/api/upload', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({category, fileName: file.name, base64Data}),
+          });
+          applyState(data);
+          if (data.saved?.relPath) {
+            if (category === 'vo') {
+              voMode = 'file';
+              selectedVoPath = data.saved.relPath;
+              $('existingAudioPlayer').src = `/media/${selectedVoPath}`;
+              $('existingAudioPlayerWrap').classList.remove('hidden');
+            } else {
+              selectedAssets.add(data.saved.relPath);
+            }
+            renderAll();
+            showToast(`Tersimpan ke ${data.saved.relPath}`, 'ok');
+          }
+        } catch (e) {
+          showToast(`Gagal upload ${file.name}: ${e.message}`, 'err');
+        }
+      }
+    }
+
+    async function switchProfile(profile) {
+      try {
+        showToast(`Berpindah akun default ke ${profile}…`, 'info');
+        const data = await api('/api/gflow/auth/use', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({profile}),
+        });
+        activeCredit = null;
+        applyState(data);
+        showToast(`Akun default sekarang: ${profile}`, 'ok');
+      } catch (e) { showToast(e.message, 'err'); }
+    }
+
+    async function logoutProfile(profile) {
+      try {
+        pendingLogoutProfile = null;
+        showToast(`Menghapus sesi ${profile}…`, 'info');
+        const data = await api('/api/gflow/auth/logout', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({profile}),
+        });
+        if (activeCredit?.profile === profile) activeCredit = null;
+        applyState(data);
+        showToast(`Sesi profil ${profile} dihapus.`, 'ok');
+      } catch (e) { showToast(e.message, 'err'); }
+    }
+
+    async function loginNewProfile() {
+      const btn = $('btnLoginChrome');
+      const profile = $('newProfileName').value.trim();
+      btn.disabled = true;
+      btn.textContent = 'Menunggu login Chrome…';
+      showToast('Membuka login Chrome…', 'info');
+      try {
+        const data = await api('/api/gflow/auth/login', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(profile ? {profile} : {}),
+        });
+        $('newProfileName').value = '';
+        activeCredit = null;
+        applyState(data);
+        showToast('Login akun Google Flow berhasil!', 'ok');
+      } catch (e) {
+        showToast(`Login gagal: ${e.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Coba Buka Chrome';
+      }
+    }
+
+    async function checkCredits() {
+      const btn = $('btnCheckCredits');
+      btn.disabled = true;
+      btn.textContent = 'Mengecek…';
+      showToast('Mengecek saldo kredit Google Flow aktif…', 'info');
+      try {
+        const data = await api('/api/gflow/credits');
+        if (data.credit) {
+          activeCredit = data.credit;
+          renderAll();
+          showToast(`Kredit aktif (${data.credit.profile}): ${data.credit.credits ?? 'N/A'} kredit`, 'ok');
+        }
+      } catch (e) {
+        showToast(`Gagal cek kredit: ${e.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Cek Kredit Aktif';
+      }
+    }
+
+    async function sendToAgy() {
+      const rawPrompt = $('promptInput').value.trim();
+      if (!rawPrompt) {
+        showToast('Isi kotak prompt terlebih dahulu sebelum menekan OK.', 'err');
+        $('promptInput').focus();
+        return;
+      }
+      const btn = $('btnSendAgy');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim ke Antigravity IDE…';
+      try {
+        const title = `Video Kreator: ${rawPrompt.slice(0, 52)}`;
+        const data = await api('/api/agy/send', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            title,
+            model: $('agyModel').value,
+            promptText: buildFinalPrompt(),
+          }),
+        });
+        applyState(data);
+        showToast(`Berhasil! Sesi chat baru muncul di Antigravity IDE (ID: ${data.conversationId || 'OK'}).`, 'ok');
+      } catch (e) {
+        showToast(`Gagal kirim ke AGY IDE: ${e.message}`, 'err');
+      } finally {
+        btn.disabled = !state.agyConnected;
+        btn.textContent = 'OK · Mulai di Sesi Chat Antigravity IDE';
+      }
+    }
+
+    function wireDropzone(zoneId, inputId, handler) {
+      const zone = $(zoneId);
+      const input = $(inputId);
+      zone.onclick = () => input.click();
+      input.onchange = () => { handler(input.files); input.value = ''; };
+      zone.ondragover = (e) => { e.preventDefault(); zone.classList.add('dragover'); };
+      zone.ondragleave = () => zone.classList.remove('dragover');
+      zone.ondrop = (e) => { e.preventDefault(); zone.classList.remove('dragover'); handler(e.dataTransfer?.files || null); };
+    }
+
+    // Expression tag inserter at cursor
+    document.querySelectorAll('.expr-btn').forEach((btn) => {
+      btn.onclick = () => {
+        const tag = btn.getAttribute('data-tag') + ' ';
+        const ta = $('voScriptInput');
+        const start = ta.selectionStart ?? ta.value.length;
+        const end = ta.selectionEnd ?? ta.value.length;
+        ta.value = ta.value.slice(0, start) + tag + ta.value.slice(end);
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = start + tag.length;
+        updateScriptStats();
+      };
+    });
+
+    $('tabVoAuto').onclick = () => { voMode = 'auto'; renderVoSection(); };
+    $('tabVoFile').onclick = () => { voMode = 'file'; renderVoSection(); };
+    $('engGemini').onclick = () => { ttsEngine = 'gemini'; populateVoices(); renderVoSection(); };
+    $('engEdge').onclick = () => { ttsEngine = 'edge'; populateVoices(); renderVoSection(); };
+    $('engPratamaRef').onclick = () => { ttsEngine = 'pratama_ref'; renderVoSection(); };
+    $('voScriptInput').oninput = updateScriptStats;
+    $('voTempo').onchange = updateScriptStats;
+    $('geminiModelSelect').onchange = () => {
+      $('geminiCustomModelWrap').classList.toggle('hidden', $('geminiModelSelect').value !== 'custom');
+    };
+    $('btnSaveGeminiKey').onclick = saveGeminiKey;
+    $('btnGenerateVo').onclick = generateVoAudio;
+    $('btnClearScript').onclick = () => { $('voScriptInput').value = ''; updateScriptStats(); };
+    $('btnClearAssetSel').onclick = () => { selectedAssets.clear(); renderAssetsSection(); };
+    $('btnDeleteAllAssets').onclick = () => deleteAllAssets('all');
+    $('btnDeleteAllUploads').onclick = () => deleteAllAssets('uploads');
+    $('btnDeleteAllFlow').onclick = () => deleteAllAssets('flow');
+    $('headerAccountPill').onclick = () => $('gflowSection').scrollIntoView({behavior: 'smooth'});
+    $('btnRefreshAll').onclick = () => refreshAll(false);
+    $('btnAuthRefresh').onclick = () => refreshAll(false);
+    $('newProfileName').oninput = updateLoginCmdPreview;
+    $('btnCopyLoginCmd').onclick = async () => {
+      const cmd = $('loginCmdPreview').textContent;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        showToast(`Disalin! Tempel di PowerShell Windows Anda: ${cmd}`, 'ok');
+      } catch {
+        showToast(`Salin perintah ini ke PowerShell: ${cmd}`, 'info');
+      }
+    };
+    $('btnLoginChrome').onclick = loginNewProfile;
+    $('btnCheckCredits').onclick = checkCredits;
+    $('btnSendAgy').onclick = sendToAgy;
+    $('btnCopyPrompt').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(buildFinalPrompt());
+        showToast('Brief prompt disalin ke clipboard.', 'ok');
+      } catch {
+        showToast('Gagal menyalin ke clipboard.', 'err');
+      }
+    };
+
+    wireDropzone('scriptDropzone', 'scriptFileInput', handleScriptUpload);
+    wireDropzone('voDropzone', 'voFileInput', (f) => handleUploads(f, 'vo'));
+    wireDropzone('assetDropzone', 'assetFileInput', (f) => handleUploads(f, 'asset'));
+
+    populateVoices();
+    refreshAll(true);
+  </script>
+</body>
+</html>

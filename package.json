@@ -1,0 +1,39 @@
+{
+  "name": "video-kreator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Channel Sejarah Penaklukan & Pahlawan Islam — video dibangun dengan Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "ui": "node tools/studio-ui/server.mjs",
+    "render:konstantinopel": "remotion render LongPenaklukanKonstantinopel out/penaklukan-konstantinopel.mp4",
+    "render:konstantinopel-draf": "remotion render LongPenaklukanKonstantinopel out/penaklukan-konstantinopel-draf.mp4 --scale=0.5",
+    "render:kapal": "remotion render ShortKapalDiAtasBukit out/kapal-di-atas-bukit.mp4",
+    "render:rantai-gemini": "remotion render ShortRantaiGemini out/rantai-tanduk-emas-gemini-final.mp4",
+    "render:meriam": "remotion render ShortMeriamOrban out/meriam-orban-final.mp4",
+    "render:rantai": "remotion render ShortRantaiTandukEmas out/rantai-tanduk-emas.mp4",
+    "render:rantai-draf": "remotion render ShortRantaiTandukEmas out/rantai-tanduk-emas-draf.mp4 --scale=0.5",
+    "render:uji-flow": "remotion render UjiFlow out/uji-flow.mp4",
+    "render:demo-short": "remotion render DemoShort out/demo-short.mp4",
+    "render:demo-long": "remotion render DemoLong out/demo-long.mp4",
+    "still:demo-short": "remotion still DemoShort out/demo-short.png --frame=200",
+    "benchmark": "remotion benchmark DemoShort",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "d3-geo": "3.1.2",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.547",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.1.0",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+out/
+.DS_Store
+*.log
+# Bahan mentah besar (salinan yang dipakai render sudah ada di public/)
+paket_lengkap_*/
+assets/flow/shots/
+
+.env.local

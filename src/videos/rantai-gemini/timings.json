@@ -1,0 +1,242 @@
+{
+ "audio": "audio/rantai-tanduk-emas.gemini.wav",
+ "duration": 70.53,
+ "sentences": [
+  {
+   "id": 1,
+   "text": "Rantai besi ini menjaga pintu laut Konstantinopel… sejak abad kedelapan.",
+   "start": 0.19,
+   "end": 5.89,
+   "segments": [
+    [
+     0.19,
+     3.77
+    ],
+    [
+     4.28,
+     5.89
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Hanya sekali ia benar-benar diputus.",
+   "start": 6.39,
+   "end": 9.36,
+   "segments": [
+    [
+     6.39,
+     7.41
+    ],
+    [
+     7.76,
+     9.36
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Tahun seribu dua ratus tiga, pasukan Salib merebut menara di ujungnya, di Galata… dan rantai itu jatuh.",
+   "start": 9.81,
+   "end": 17.41,
+   "segments": [
+    [
+     9.81,
+     11.86
+    ],
+    [
+     12.33,
+     14.86
+    ],
+    [
+     15.32,
+     15.94
+    ],
+    [
+     16.4,
+     17.41
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Dua ratus lima puluh tahun kemudian, Ottoman datang. Rantai kembali dibentangkan.",
+   "start": 17.63,
+   "end": 23.56,
+   "segments": [
+    [
+     17.63,
+     18.13
+    ],
+    [
+     18.61,
+     21.11
+    ],
+    [
+     21.56,
+     22.42
+    ],
+    [
+     22.89,
+     23.56
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Dari Menara Eugenius di sisi kota… ke menara Galata di seberang. Panjangnya ratusan meter, mengapung di atas balok-balok kayu. Di belakangnya, kapal-kapal perang berjaga.",
+   "start": 23.91,
+   "end": 37.47,
+   "segments": [
+    [
+     23.91,
+     24.99
+    ],
+    [
+     25.47,
+     27.09
+    ],
+    [
+     27.29,
+     28.26
+    ],
+    [
+     28.71,
+     30.12
+    ],
+    [
+     30.59,
+     32.15
+    ],
+    [
+     32.59,
+     34.38
+    ],
+    [
+     34.88,
+     35.57
+    ],
+    [
+     36.03,
+     37.47
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Armada Ottoman mencoba menerobos. Gagal.",
+   "start": 37.93,
+   "end": 41.42,
+   "segments": [
+    [
+     37.93,
+     39.08
+    ],
+    [
+     39.3,
+     40.53
+    ],
+    [
+     40.98,
+     41.42
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Rantai itu tidak bisa dipatahkan.",
+   "start": 41.96,
+   "end": 45.01,
+   "segments": [
+    [
+     41.96,
+     43.0
+    ],
+    [
+     43.5,
+     45.01
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Maka Sultan Mehmed tidak mematahkannya. Ia mengelilinginya.",
+   "start": 45.46,
+   "end": 50.36,
+   "segments": [
+    [
+     45.46,
+     46.99
+    ],
+    [
+     47.3,
+     48.48
+    ],
+    [
+     48.94,
+     50.36
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Lewat darat, di balik bukit Galata, sekitar tujuh puluh kapal turun ke pelabuhan… dalam satu malam.",
+   "start": 50.82,
+   "end": 59.04,
+   "segments": [
+    [
+     50.82,
+     51.5
+    ],
+    [
+     51.9,
+     53.34
+    ],
+    [
+     53.8,
+     56.47
+    ],
+    [
+     56.89,
+     57.81
+    ],
+    [
+     58.26,
+     59.04
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Hari ini, potongan yang diyakini berasal dari rantai itu dipajang di museum-museum Istanbul.",
+   "start": 59.52,
+   "end": 65.08,
+   "segments": [
+    [
+     59.52,
+     63.07
+    ],
+    [
+     63.25,
+     65.08
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Utuh sampai akhir… tapi tetap kalah.",
+   "start": 65.53,
+   "end": 68.11,
+   "segments": [
+    [
+     65.53,
+     66.81
+    ],
+    [
+     67.26,
+     68.11
+    ]
+   ]
+  }
+ ]
+}

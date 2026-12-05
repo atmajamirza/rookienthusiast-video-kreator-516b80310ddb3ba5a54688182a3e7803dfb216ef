@@ -1,0 +1,290 @@
+{
+ "audio": "audio/kapal-di-atas-bukit.mp3",
+ "duration": 65.8,
+ "sentences": [
+  {
+   "id": 1,
+   "text": "Pagi itu, penduduk Konstantinopel melihat sesuatu yang mustahil.",
+   "start": 0.0,
+   "end": 4.09,
+   "segments": [
+    [
+     0.0,
+     0.87
+    ],
+    [
+     1.16,
+     4.09
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "text": "Kapal-kapal Ottoman… sudah ada di dalam pelabuhan mereka.",
+   "start": 4.68,
+   "end": 8.41,
+   "segments": [
+    [
+     4.68,
+     6.07
+    ],
+    [
+     6.43,
+     8.41
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Padahal pintu masuknya ditutup rantai besi raksasa.",
+   "start": 8.87,
+   "end": 11.52,
+   "segments": [
+    [
+     8.87,
+     11.52
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "text": "Tak ada kapal yang bisa lewat.",
+   "start": 11.87,
+   "end": 13.24,
+   "segments": [
+    [
+     11.87,
+     13.24
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "text": "Dua hari sebelumnya, armada Ottoman gagal menghentikan empat kapal bantuan.",
+   "start": 13.63,
+   "end": 17.82,
+   "segments": [
+    [
+     13.63,
+     17.82
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "text": "Sultannya baru dua puluh satu tahun.",
+   "start": 18.13,
+   "end": 20.04,
+   "segments": [
+    [
+     18.13,
+     20.04
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "text": "Namanya Mehmed.",
+   "start": 20.37,
+   "end": 21.5,
+   "segments": [
+    [
+     20.37,
+     20.94
+    ],
+    [
+     21.15,
+     21.5
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "text": "Kalau tak bisa lewat laut… lewat darat.",
+   "start": 21.94,
+   "end": 24.09,
+   "segments": [
+    [
+     21.94,
+     23.06
+    ],
+    [
+     23.58,
+     24.09
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "text": "Ia membangun jalan kayu di balik bukit Galata.",
+   "start": 24.48,
+   "end": 26.93,
+   "segments": [
+    [
+     24.48,
+     26.93
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "text": "Panjangnya sekitar satu setengah kilometer.",
+   "start": 27.23,
+   "end": 29.33,
+   "segments": [
+    [
+     27.23,
+     29.33
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "text": "Menanjak curam.",
+   "start": 29.68,
+   "end": 30.58,
+   "segments": [
+    [
+     29.68,
+     30.58
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "text": "Balok-baloknya dilumuri lemak.",
+   "start": 30.88,
+   "end": 32.3,
+   "segments": [
+    [
+     30.88,
+     32.3
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "text": "Kapal diletakkan di atas dudukan kayu, lalu ditarik dengan tali, kerekan, dan tenaga manusia.",
+   "start": 32.66,
+   "end": 38.2,
+   "segments": [
+    [
+     32.66,
+     38.2
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "text": "Menurut sejarawan Kritovulos, layarnya dikembangkan.",
+   "start": 38.52,
+   "end": 41.51,
+   "segments": [
+    [
+     38.52,
+     41.51
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "text": "Para pendayung duduk di bangku… dan mendayung di atas tanah.",
+   "start": 41.73,
+   "end": 44.88,
+   "segments": [
+    [
+     41.73,
+     44.88
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "text": "Dalam satu malam, sekitar tujuh puluh kapal turun ke pelabuhan.",
+   "start": 45.18,
+   "end": 48.7,
+   "segments": [
+    [
+     45.18,
+     48.7
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "text": "Rantai itu masih utuh.",
+   "start": 49.02,
+   "end": 50.37,
+   "segments": [
+    [
+     49.02,
+     50.37
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "text": "Tapi… sudah tidak berguna.",
+   "start": 50.74,
+   "end": 52.41,
+   "segments": [
+    [
+     50.74,
+     51.25
+    ],
+    [
+     51.44,
+     52.41
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "text": "Pembela kota kini harus menjaga tembok yang lebih panjang… dengan pasukan yang sama.",
+   "start": 52.75,
+   "end": 57.1,
+   "segments": [
+    [
+     52.75,
+     57.1
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "text": "Tiga puluh tujuh hari kemudian, Konstantinopel jatuh.",
+   "start": 57.45,
+   "end": 60.46,
+   "segments": [
+    [
+     57.45,
+     58.94
+    ],
+    [
+     59.15,
+     60.46
+    ]
+   ]
+  },
+  {
+   "id": 21,
+   "text": "Kadang, tembok terkuat tidak dikalahkan dengan kekuatan… tapi dengan ide.",
+   "start": 60.85,
+   "end": 65.53,
+   "segments": [
+    [
+     60.85,
+     61.43
+    ],
+    [
+     61.63,
+     64.04
+    ],
+    [
+     64.34,
+     65.53
+    ]
+   ]
+  }
+ ]
+}
